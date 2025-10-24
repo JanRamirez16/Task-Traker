@@ -1,0 +1,9 @@
+{
+  "titulo": "Ejemplo de JSON",
+  "genero": "Pruebas",
+  "pagina": 1,
+  "autores": [
+    "Node.js",
+    "Programación"
+  ]
+}
