@@ -1,68 +1,72 @@
 import fs from 'fs';
+import { addTask } from './crud.js';
 const camino = process.argv;
 
 
 
-async function validarCli(argumentos){
+async function validarCli(argumentos) {
 
-    if(argumentos[2] !== undefined){
-        try{
-            fs.lstatSync('./Tasks.json');
+    if (argumentos[2] !== undefined) {
 
-            switch(argumentos[2]){
-                case 'add':
-                    const encoding = 'utf-8';
-                    const path = './Tasks.json';
-                    const texto = await fs.promises.readFile(path, encoding); //Leemos el texto interno y esperamos a que se resuelva la promesa
-                    
-                    break;
-                case 'update':
-                    console.log('Actualizando tarea');
-                    break;
-                case 'delete':
-                    console.log('Eliminando tarea');
-                    break;
-                default:
-                    console.log('Comando no reconocido');
-                    break;            
-            }
-        }catch(error){
-            if (error.code === 'ENOENT') {
-                /*Convierte el json a texto */
-                const books = {
-                    titulo: "Ejemplo de JSON",
-                    genero: "Pruebas",
-                    pagina: 1,
-                    autores: ["Node.js", "Programación"]
-                };
-                const jsonData = JSON.stringify(books, null, 2); 
+        switch (argumentos[2]) {
+            case 'add':
+                await validarArchivo();
+                const description = argumentos[3];
                 const encoding = 'utf-8';
                 const path = './Tasks.json';
-                await fs.promises.writeFile(path, jsonData, encoding);
-                
-            }
+                try{
+                    const texto = await fs.promises.readFile(path, encoding); //Leemos el texto interno y esperamos a que se resuelva la promesa
+                    const data = JSON.parse(texto); //Convertimos el texto a un objeto JSON
+                    const tamanoArray = data.length;
+
+                    if (tamanoArray !== 0) {
+                        /*Obtener el ultimo id y sumarle 1 para incrementar */
+                        const nuevoId = data[data.length - 1].id + 1;
+                        const agregarTarea = addTask(nuevoId, description);
+                        data.push(agregarTarea); //Agregamos la nueva tarea al array de tareas
+                        await creandoJson(data);
+                        console.log(`Task added successfully (ID: ${nuevoId})`)
+                    }else{
+                        const nuevoId = 1;
+                        const agregarTarea = addTask(nuevoId, description);
+                        data.push(agregarTarea);
+                        await creandoJson(data);
+                        console.log(`Task added successfully (ID: ${nuevoId})`)
+                    }
+                } catch(error){
+                    console.log('Error', error);
+                }
+
+                break;
+            case 'update':
+                console.log('Actualizando tarea');
+                break;
+            case 'delete':
+                console.log('Eliminando tarea');
+                break;
+            default:
+                console.log('Comando no reconocido');
+                break;
         }
-    }else{
+    } else {
         console.log('Debes colocar algun comando despues de task-cli');
     }
+
 }
 
-function addTask(){
+async function creandoJson(books = [], encoding = 'utf-8', path = './Tasks.json') {
+    /*Convierte el json a  un tipo de texto especifico */
+    const jsonData = JSON.stringify(books, null, 2);
+    await fs.promises.writeFile(path, jsonData, encoding);
+}
 
+async function validarArchivo() {
+    try {
+        await fs.promises.lstat('./Tasks.json');
+    } catch (error) {
+        if (error.code === 'ENOENT') {
+            await creandoJson();
+        }
+    }
 }
 validarCli(camino);
-
-/*  async function creandoArchivo(){
-            const task1 = {
-                id: 1,
-                title: 'Mi primer tarea',
-                completed: false
-            };
-            const hola = await fs.promises.writeFile('./tareas/tarae5.json', JSON.stringify(task1, null, 2), 'utf8', (err) => {
-                if (err) console.error(err);
-                else console.log('Archivo guardado');
-            });
-            
-}
-        creandoArchivo();
- */
