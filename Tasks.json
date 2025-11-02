@@ -1,14 +1,28 @@
 [
   {
     "id": 1,
-    "description": "Buy groceries",
-    "status": "todo",
-    "createdAt": "29/10/2025, 12:54:24 p.m."
+    "description": "Play videogames",
+    "status": "in-progress",
+    "createdAt": "29/10/2025, 1:40:10 p.m.",
+    "updatedAt": "30/10/2025, 4:53:42 p.m."
   },
   {
-    "id": 2,
-    "description": "Buy bananas",
+    "id": 3,
+    "description": "hola xd",
+    "status": "done",
+    "createdAt": "29/10/2025, 1:41:02 p.m.",
+    "updatedAt": "30/10/2025, 4:52:21 p.m."
+  },
+  {
+    "id": 4,
+    "description": "Buy oranges",
     "status": "todo",
-    "createdAt": "29/10/2025, 12:54:39 p.m."
+    "createdAt": "29/10/2025, 4:38:22 p.m."
+  },
+  {
+    "id": 5,
+    "description": "Buy pineaplles",
+    "status": "todo",
+    "createdAt": "30/10/2025, 4:24:10 p.m."
   }
 ]
